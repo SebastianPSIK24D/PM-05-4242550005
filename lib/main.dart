@@ -1,6 +1,19 @@
 import 'package:flutter/material.dart';
 
+import 'widgets/kartu_menu.dart';
+
 const Color warnaBenih = Color(0xFF6F4E37);
+
+/// Data menu
+typedef Menu = ({String nama, int harga, String kategori});
+
+const List<Menu> daftarMenu = [
+  (nama: 'Kopi Sidikalang', harga: 18000, kategori: 'Minuman'),
+  (nama: 'Teh Tarik Medan', harga: 12000, kategori: 'Minuman'),
+  (nama: 'Bolu Meranti', harga: 25000, kategori: 'Kue'),
+  (nama: 'Roti Bakar Srikaya', harga: 15000, kategori: 'Camilan'),
+  (nama: 'Mie Gomak', harga: 22000, kategori: 'Makanan'),
+];
 
 void main() => runApp(const KedaiApp());
 
@@ -27,29 +40,36 @@ class KedaiApp extends StatelessWidget {
   }
 }
 
-/// Halaman utama
+/// Halaman utama, stateless isinya hanya disusun dari data tetap
 class HalamanKedai extends StatelessWidget {
   const HalamanKedai({super.key});
 
   @override
   Widget build(BuildContext context) {
+    final TextTheme teks = Theme.of(context).textTheme;
+
     return Scaffold(
-      appBar: AppBar(title: const Text('Kedai Kopi Sebastian')),
+      appBar: AppBar(title: const Text('Kedai Kopi Sidikalang')),
       body: ListView(
         padding: const EdgeInsets.all(16),
-        children: const [
-          _KepalaUsaha(),
-          SizedBox(height: 16),
-          _TombolAksi(),
-          SizedBox(height: 16),
-          _KartuKontak(),
+        children: [
+          const _KepalaUsaha(),
+          const SizedBox(height: 16),
+          const _TombolAksi(),
+          const SizedBox(height: 16),
+          const _KartuKontak(),
+          const SizedBox(height: 24),
+          Text('Daftar Menu', style: teks.titleLarge),
+          const SizedBox(height: 8),
+          for (final Menu m in daftarMenu)
+            KartuMenu(nama: m.nama, harga: m.harga, kategori: m.kategori),
         ],
       ),
     );
   }
 }
 
-/// Gambar, nama usaha, dan deskripsi singkat.
+/// Gambar, nama usaha, dan deskripsi 
 class _KepalaUsaha extends StatelessWidget {
   const _KepalaUsaha();
 
